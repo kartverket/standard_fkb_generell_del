@@ -22,7 +22,7 @@ ifdef::backend-pdf[:toc: macro]
 :reginstr-url: https://sosi.geonorge.no/registreringsinstrukser/
 :uml-url: http://sosi.geonorge.no/uml-modeller/sosi-del-2-generell-objektkatalog/FKB_generell_del/5.1
 :fkbdatasett: FKB Generell del 5.2
-:publisert: 2026-10-23
+:publisert: 2026-12-03
 
 // Dokument metadata
 
@@ -155,34 +155,28 @@ Mange av begrepene/konseptene som benyttes i FKB forklares i dette dokumentet.
 
 == Normative referanser
 
-Det er nødvendig å ha kjennskap til dokumentene under for fullt ut å forstå denne produktspesifikasjonen.
+Disse standardene benyttes til å definere eksplisitte krav i denne standarden og regnes som normative referanser.
 
 [#G]
 *[G]* : https://register.geonorge.no/standarder/sosi/standarder-geografisk-informasjon/geodatakvalitet[Geodatakvalitet, versjon 1.0 2015]
 
-[#GEO-VEIL]
-*[GEO-VEIL]* : https://www.kartverket.no/geodataarbeid/geovekst/veiledningsmateriell-geovekst[Geovekst veiledingsdokumentasjon]
-
-[#ISO-METADATA]
-*[ISO-METADATA]* : 19115-1:2015 Geographic information - Metadata - Part 1: Fundamentals og 19115-2:2015 Geographic information - Metadata - Part 2: Extensions for acquisition and processing
-
 [#PABG]
 *[PABG]* : https://register.geonorge.no/standarder/sosi/standarder-geografisk-informasjon/produksjon-av-basis-geodata[Produksjon av basis geodata, versjon 3.0 2026]
 
-[#PBL-KART]
-*[PBL-KART]* : https://www.regjeringen.no/no/dokumenter/veileder-til-forskrift-om-kart-stedfestet-informasjon-arealformal-og-digitalt-planregister/id3114032/[Veiledning til forskrift om kart, stedfestet informasjon, arealformål og digitalt planregister]
+[#SOSI-FORMAT]
+*[SOSI-FORMAT]* : https://register.geonorge.no/standarder/sosi/del-1-generell-del/realisering-i-sosi-format[SOSI Realisering i SOSI-format, versjon 5.1 2027]
+
+[#SOSI-GML]
+*[SOSI-GML]* : https://register.geonorge.no/standarder/sosi/del-1-generell-del/realisering-i-gml-format[SOSI Realisering i GML-format, versjon 5.0 2018]
 
 [#SOSI-UML]
 *[SOSI-UML]* : https://register.geonorge.no/standarder/sosi/del-1-generell-del/regler-for-uml-modellering[SOSI Regler for UML-modellering, versjon 5.1 2020]
 
-[#SOSI-KRAV]
-*[SOSI-KRAV]* : https://register.geonorge.no/standarder/sosi/del-1-generell-del/sosi-produktspesifikasjoner-krav-og-godkjenning[SOSI produktspesifikasjoner – Krav og godkjenning, versjon 5.0 2014]
 
-[#SOSI-FORMAT]
-*[SOSI-FORMAT]* : https://register.geonorge.no/standarder/sosi/del-1-generell-del/realisering-i-sosi-format[SOSI Realisering i SOSI-format, versjon 5.0 2018]
+Vedlegg E inneholder referanser til ytterligere dokumentasjon som er nyttig for å forstå denne standarden, men som ikke er normative referanser
 
-[#SOSI-GML]
-*[SOSI-GML]* : https://register.geonorge.no/standarder/sosi/del-1-generell-del/realisering-i-gml-format[SOSI Realisering i GML-format, versjon 5.0 2018]
+
+
 
 <<<
 
@@ -548,11 +542,11 @@ Ved fotogrammetrisk ajourføring blir noen objekter registrert på nytt, noen f�
 image::figurer/datering_eksempel.png[alt="Figur som viser eksempel på bruk av datafangstdato og verifiseringsdato på FKB-data"]
 
 === Kodelister
-Alle kodelister i FKB 5.0 forvaltes i https://register.geonorge.no/sosi-kodelister/fkb[Geonorge kodelisteregister]. I UML-modellene ligger tomme kodelister med referanse (URL) til kodelistene i Geonorge. Dette innebærer at kodelistene i FKB kan endres uten at versjonsnummer på produktspesifikasjonene oppdateres. Systemer som forholder seg til FKB datamodellene må også forholde seg til Geonorge kodelisteregister.
+Alle kodelister i FKB forvaltes i https://register.geonorge.no/sosi-kodelister/fkb[Geonorge kodelisteregister]. I UML-modellene ligger tomme kodelister med referanse (URL) til kodelistene i Geonorge. Dette innebærer at kodelistene i FKB kan endres uten at versjonsnummer på produktspesifikasjonene oppdateres. Systemer som forholder seg til FKB datamodellene må også forholde seg til Geonorge kodelisteregister.
 
 Alle kodelister i Geonorge kodelisteregister inneholder 3 verdier: kodenavn, beskrivelse/definisjon og kodeverdi. Det er kodeverdiene som utveksles i dataene i alle formater, mens kodenavn og beskrivelse vil være det som presenteres for brukerne i de fleste tilfeller. 
 
-*Retningslinjene for utforming av kodeverdier i FKB 5.0:*
+*Retningslinjene for utforming av kodeverdier i FKB:*
 
 * Kodeverdiene må være unike og teknisk enkle å utveksle/tolke. Det innebærer at norske tegn, skilletegn (bindestrek/underscore/mellomrom) og andre spesialtegn unngås. Som hovedregel brukes små bokstaver og ved sammensatte kodeverdier brukes stor bokstav på andre ledd ("NCName")
 * Kodeverdiene skal være kortest mulig (normalt under 10 tegn) 
@@ -567,15 +561,22 @@ Alle kodelister i Geonorge kodelisteregister inneholder 3 verdier: kodenavn, bes
 
 
 === Vedlikehold
-Hovedprinsippet for ajourføring av FKB-data er at utvalgte objekter og datasett skal ajourføres kontinuerlig gjennom daglige administrative rutiner, for eksempel byggesaksbehandling, eller ved rapportering fra samarbeidspartene. Fullstendighet og hurtig oppdatering av de viktigste objektene skal prioriteres fremfor stedfestingsnøyaktighet. Dette betyr at stedfestingsnøyaktighet i enkelte tilfeller kan bli dårligere enn kravet til aktuell FKB-standard. Det er imidlertid et krav at alle aktuelle objekter skal være kodet med opplysninger om datafangstmetode og stedfestingsnøyaktighet (..KVALITET).
+Hovedprinsippet for ajourføring av FKB-data er at utvalgte objekter og datasett skal ajourføres kontinuerlig gjennom daglige administrative rutiner, for eksempel byggesaksbehandling, 
+eller ved rapportering fra samarbeidspartene. Fullstendighet og hurtig oppdatering av de viktigste objektene skal prioriteres fremfor stedfestingsnøyaktighet. 
+Dette betyr at stedfestingsnøyaktighet i enkelte tilfeller kan bli dårligere enn kravet til aktuell FKB-standard. 
+Det er imidlertid et krav at alle aktuelle objekter skal være kodet med opplysninger om datafangstmetode og stedfestingsnøyaktighet (..KVALITET).
 
-Alle endringer vil ikke bli fanget opp gjennom administrative rutiner, og det vil derfor være nødvendig med periodisk ajourføring, der hele datasettet gjennomgås og bringes opp på et ajourført nivå tilsvarende som ved nykartlegging. Ved periodisk ajourføring skal data fra kontinuerlig ajourføring kontrolleres, eventuelt forbedres, manglende objekter skal suppleres og overskytende objekter skal slettes. Objekter som ikke er endret, blir ikke kartlagt på nytt. Hyppigheten av periodisk ajourhold varierer avhengig av områdetype og byggeaktivitet.
+Alle endringer vil ikke bli fanget opp gjennom administrative rutiner, og det vil derfor være nødvendig med periodisk ajourføring, 
+der hele datasettet gjennomgås og bringes opp på et ajourført nivå tilsvarende som ved nykartlegging. 
+Ved periodisk ajourføring skal data fra kontinuerlig ajourføring kontrolleres, eventuelt forbedres, manglende objekter skal suppleres og overskytende objekter skal slettes. 
+Objekter som ikke er endret, blir ikke kartlagt på nytt. Hyppigheten av periodisk ajourhold varierer avhengig av områdetype og byggeaktivitet.
+Periodisk ajourhold av FKB skal gjøres i henhold til standarden Produksjon av basis geodata <<#PABG>>. 
 
 [[fig-fkb_ajourforing]]
 .De 2 hovedprosessene for ajourføring av FKB-data. 
 image::figurer/ajourforing_prinsipper.png[alt="Figur som viser oppdatering av FKB gjennom kontinuerlig og periodisk ajourhold"]
 
-For mer informasjon om ajourføring av FKB-data henvises det til veilederen til standarden Produksjon av basis geodata <<#PABG>> og Geovekst veiledningsdokumentasjon <<#GEO-VEIL>>. Det henvises også til spesifikasjonen av datasettet FKB-Tiltak som handler om å fange opp objekter i kontinuerlig ajourhold gjennom saksbehandling.
+For mer informasjon om ajourføring av FKB-data henvises det til Geovekst veiledningsdokumentasjon <<#GEO-VEIL>>. Det henvises også til spesifikasjonen av datasettet FKB-Tiltak som handler om å fange opp objekter i kontinuerlig ajourhold gjennom saksbehandling.
 	
 
 === Oppgradering
@@ -615,14 +616,14 @@ Forvaltningen skjer sømløst mellom kartleggingsstandardene (A-D). Det er kun k
 
 == Modellering av FKB produktspesifikasjoner
 
-FKB 5.0 skal generelt modelleres i henhold til reglene i SOSI Regler for UML-modellering versjon 5.1 <<SOSI-UML>>. I tillegg er det gjort noen presiseringer/innsnevringer for FKB som er beskrevet i dette kapittelet. FKB Generell del inneholder felles modelleringselementer (kodelister, datatyper og fellesegenskaper) som realiseres i de enkelte FKB produktspesifikasjonene.
+FKB skal generelt modelleres i henhold til reglene i SOSI Regler for UML-modellering versjon 5.1 <<SOSI-UML>>. I tillegg er det gjort noen presiseringer/innsnevringer for FKB som er beskrevet i dette kapittelet. FKB Generell del inneholder felles modelleringselementer (kodelister, datatyper og fellesegenskaper) som realiseres i de enkelte FKB produktspesifikasjonene.
 
 === Geometrimodell i FKB
 
 ==== Geometrityper
 
 [[tab-geometrityper]]
-.Tabell over hvilke geometrityper som kan benyttes i FKB 5.0 i UML-modellene og forskjellige formater
+.Tabell over hvilke geometrityper som kan benyttes i FKB i UML-modellene og forskjellige formater
 [cols="4*", options="header"]
 |===
 |UML (ISO 19107)
@@ -939,7 +940,7 @@ I tillegg er _ESRI fgdb_ et populært format for filbasert distribusjon gjennom 
 |UTF-8
 |nor
 
-|SOSI-format 5.0
+|SOSI-format 5.0/5.1
 |Kommunevise filer
 |Euref89 UTM33 + lokal UTM-sone
 |UTF-8
@@ -978,7 +979,7 @@ include::../felles/vedlegg_referansesystem.adoc[]
 
 [appendix]
 == Assosiasjoner og flategeometri på SOSI- og GML-format
-Generelt gjelder SOSI del 1 Realisering av GML-format 5.0 <<SOSI-GML>> og Realisering av SOSI-format 5.0 <<SOSI-FORMAT>> ved utveksling av FKB-data. 
+Generelt gjelder SOSI del 1 Realisering av GML-format 5.0 <<SOSI-GML>> og Realisering av SOSI-format 5.1 <<SOSI-FORMAT>> ved utveksling av FKB-data. 
 I FKB 5.0 ble  <<Assosiasjoner>> og endringer i håndtering av <<Flategeometri>> innført. Dette vedlegget inneholder detaljer om hvordan dette skal utveksles på SOSI- og GML-format inkludert korte eksempler.
 
 
@@ -1045,6 +1046,18 @@ include::eksempel/flate_delt_gml.xml[]
 == Generelle retningslinjer for fotogrammetrisk registrering av FKB (Normativt)
 
 include::../felles/vedlegg_fotogrammetrisk_datafangst.adoc[]
+
+
+[appendix]
+== Bibliografi
+
+FKB-data og FKB-produktspesifkasjonene er bygget på rammeverk og beskrivelser definert i dokumentene referert under. 
+
+[#GEO-VEIL]
+*[GEO-VEIL]* : https://www.kartverket.no/geodataarbeid/geovekst/veiledningsmateriell-geovekst[Geovekst veiledingsdokumentasjon]
+
+[#PBL-KART]
+*[PBL-KART]* : https://www.regjeringen.no/no/dokumenter/veileder-til-forskrift-om-kart-stedfestet-informasjon-arealformal-og-digitalt-planregister/id3114032/[Veiledning til forskrift om kart, stedfestet informasjon, arealformål og digitalt planregister]
 
 
 :sectnums!:
